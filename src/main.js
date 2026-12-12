@@ -6,6 +6,7 @@ import { Diorama } from './scene.js';
 import { sky } from './sky.js';
 import { Headset } from './xr.js';
 import { MusicBox } from './audio.js';
+import themeUrl from './music/noris-sky-garden.mp3?url';
 import { Interface } from './interface.js';
 import { bindings, readPads, EdgeInput } from './input.js';
 
@@ -47,7 +48,7 @@ function start() {
   });
   renderer.setClearColor(0, 0);
   const progress = loadSave();
-  const music = new MusicBox(progress.sound);
+  const music = new MusicBox(progress.sound, themeUrl);
   const game = new Game(progress.index);
   const view = new Diorama(game);
   const ui = new Interface(game, action);
@@ -365,8 +366,13 @@ function start() {
       view.tick(game, dt, !!move && !game.motion);
       if (game.time >= toastEnd && ui.opts.message) say('', 0);
       if (game.complete && game.time >= finishAt && !headset.active) ui.finish();
-      music.score();
     }
+    music.score(
+      frozen ||
+        !!ui.mode ||
+        game.complete ||
+        (headset.active && headset.session.visibilityState !== 'visible')
+    );
     if (headset.active) headset.status(game, ui.opts.message, frozen);
     else ui.draw();
     renderer.render(view.scene, headset.active ? headset.eye : view.camera);

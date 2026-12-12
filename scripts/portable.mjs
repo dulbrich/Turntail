@@ -8,7 +8,7 @@ const result = await build({
   publicDir: false,
   build: {
     write: false,
-    assetsInlineLimit: 1_000_000,
+    assetsInlineLimit: 4_000_000,
     modulePreload: false,
     rollupOptions: { output: { inlineDynamicImports: true } },
   },
@@ -33,7 +33,12 @@ const html = assets
     '</body>',
     () => '<script type="text/plain" id="third-party-notices">' + notices + '</script></body>'
   );
-if (html.includes('./assets/') || !html.includes('<style>') || !html.includes('<script type="module">')) {
+if (
+  html.includes('./assets/') ||
+  !html.includes('data:audio/mpeg;base64,') ||
+  !html.includes('<style>') ||
+  !html.includes('<script type="module">')
+) {
   throw new Error('The portable build is missing an inline asset.');
 }
 await mkdir('portable', { recursive: true });

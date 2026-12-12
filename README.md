@@ -32,6 +32,12 @@ Aim to see the dotted flight path and the landing marker. Nori stops safely at a
 
 Touch the arrows and jump button, or tap a reachable stone directly. Swipe horizontally to turn. The lightbulb gives a hint. Use the sound button or **M** to mute music and effects. Turntail saves island unlocks, the selected island, and sound settings in local storage on each browser. Reloading starts the current island over.
 
+## Soundtrack
+
+[Nori’s Sky Garden](https://suno.com/song/b8a18b49-dffd-44c0-ba90-0aab6878ea41) is the instrumental theme generated with Suno for Turntail. Press a game key or tap to start the music. The 36-bar loop continues across islands, dips for important chimes, and plays more softly in menus. The speaker button or **M** mutes both the score and effects.
+
+Vite serves the stereo MP3 from the game’s own assets. The portable build embeds it directly. Playback needs no Suno account, remote player or API key. If the download or audio decoding fails, the synthesized music box takes over.
+
 ## Run locally
 
 Use Node.js 22.12 or later and npm.
@@ -48,7 +54,7 @@ For the production build, run `npm run build` and `npm run preview`. Run `npm ru
 
 - `src/worlds.js` stores the six layouts. Each row gives coordinates, dimensions, a role, scenery, and the depth of the rock.
 - `src/game.js` selects a landing by projecting the platforms onto the active horizontal axis. The same movement rules drive an on-demand breadth-first hint search.
-- `src/garden.js`, `src/sky.js`, `src/sprites.js` and `src/effects.js` generate the voxel scenery, pixel art and animation locally. `src/audio.js` synthesizes the original score and sound effects after the first interaction.
+- `src/garden.js`, `src/sky.js`, `src/sprites.js` and `src/effects.js` generate the voxel scenery, pixel art and animation locally. `src/audio.js` prepares the beat-aligned loop, mixes the soundtrack, and synthesizes the sound effects.
 - `src/xr.js` handles the headset session, placement, world-space controls and VR sky. `src/input.js` handles keyboard mappings and controller edges.
 - `npm test` covers every reachable puzzle state, route playback, scene framing, placement and controller inputs. To test on hardware, try both modes, move your head to verify parallax, adjust the board, rotate, jump, recenter, and return to the browser. Automated checks do not measure headset frame rate or comfort.
 
