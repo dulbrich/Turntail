@@ -1,0 +1,244 @@
+@import '@fontsource/jersey-10/latin-400.css';
+@import '@fontsource/silkscreen/latin-400.css';
+
+:root {
+  color-scheme: dark;
+  --ink: #1c1234;
+  --cream: #fff2cd;
+  --gold: #ffce74;
+  font-family: 'Jersey 10', monospace;
+  background: #241844;
+  color: var(--cream);
+  font-synthesis: none;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+#stage {
+  position: fixed;
+  inset: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+  overflow: hidden;
+  touch-action: none;
+}
+canvas,
+#controls {
+  position: absolute;
+  display: block;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+canvas {
+  pointer-events: none;
+}
+#backdrop,
+#play {
+  image-rendering: pixelated;
+}
+#controls {
+  pointer-events: none;
+}
+#controls button {
+  pointer-events: auto;
+  position: absolute;
+  background: transparent;
+  border: 0;
+  color: transparent;
+  padding: 0;
+  outline-offset: 3px;
+  box-shadow: none;
+  transform: none;
+  margin: 0;
+  min-height: 0;
+  border-radius: 5px;
+}
+button {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  cursor: pointer;
+  font: inherit;
+}
+button:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+dialog,
+#error {
+  width: min(448px, calc(100% - 36px));
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  color: var(--cream);
+  text-align: center;
+  background: #30204e;
+  border: 3px solid #b49ada;
+  outline: 4px solid var(--ink);
+  border-radius: 6px;
+  box-shadow:
+    inset 0 5px #594075,
+    inset 0 -6px #251839,
+    0 9px var(--ink);
+  scrollbar-width: thin;
+}
+dialog::backdrop {
+  background: #17102f9e;
+}
+#card,
+#error {
+  padding: 25px 27px 31px;
+  font-size: 23px;
+  line-height: 1.05;
+}
+#error {
+  position: absolute;
+  inset: 0;
+  height: fit-content;
+  margin: auto;
+}
+#card p {
+  margin: 11px 0;
+  color: #e6d9fe;
+  text-wrap: balance;
+}
+#card h1,
+#error h1 {
+  font-size: 45px;
+  font-weight: 400;
+  line-height: 0.98;
+  margin: 9px 0;
+  text-shadow: 0 4px var(--ink);
+}
+.kicker {
+  font:
+    14px 'Silkscreen',
+    monospace;
+  color: var(--gold);
+  margin: 3px 0 5px;
+}
+.portrait svg {
+  width: 69px;
+  image-rendering: pixelated;
+}
+.stars {
+  margin: 14px auto;
+}
+.stars svg {
+  width: 34px;
+  margin: 0 5px;
+}
+dialog button,
+#error button {
+  border: 2px solid #130d2b;
+  box-shadow:
+    inset 0 2px #977cc8,
+    0 3px #16112f;
+  border-radius: 4px;
+  color: var(--cream);
+  background: #57427e;
+  padding: 7px 13px 9px;
+  min-height: 44px;
+}
+dialog button:not(:disabled):hover,
+#error button:hover {
+  filter: brightness(1.18);
+}
+dialog button:not(:disabled):active {
+  transform: translateY(2px);
+}
+dialog .primary {
+  background: #ffc662;
+  box-shadow:
+    inset 0 3px #fff1ab,
+    0 3px #8d4828;
+  color: #291637;
+}
+dialog button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+nav.actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+nav.actions button {
+  flex: 1;
+}
+.islands {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 7px;
+  margin: 11px 0 15px;
+}
+.islands button {
+  min-width: 0;
+  padding: 5px 2px 7px;
+}
+.islands button[aria-current] {
+  color: #ffdd78;
+  border-color: #ffdd78;
+}
+.islands button.done {
+  color: #76f3d5;
+}
+.close {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  min-height: 30px;
+  padding: 1px 9px 3px;
+  line-height: 1;
+}
+.bindings {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 16px;
+  row-gap: 6px;
+  margin-top: 13px;
+  border-block: 2px solid #674a8c;
+  padding: 12px 0;
+}
+.bindings span {
+  text-align: left;
+  color: #e1d5f7;
+}
+.bindings b {
+  text-align: right;
+  color: #ffce74;
+  font-weight: 400;
+}
+#card .support {
+  font-size: 21px;
+  color: #ffdd92;
+}
+@media (max-height: 560px), (max-width: 420px) {
+  #card {
+    padding: 19px 15px 24px;
+    font-size: 20px;
+  }
+  #card h1 {
+    font-size: 36px;
+  }
+  .portrait svg {
+    width: 48px;
+  }
+  nav.actions {
+    gap: 6px;
+  }
+}

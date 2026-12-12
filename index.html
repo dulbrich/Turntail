@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#221740" />
+    <meta
+      name="description"
+      content="Guide Nori the red panda through six pocket-sized sky gardens. Turn the world and jump between floating islands on screen, in VR or in mixed reality."
+    />
+    <link rel="icon" href="/nori.svg" type="image/svg+xml" />
+    <title>Turntail · A pixel diorama adventure</title>
+  </head>
+  <body>
+    <main id="stage" aria-label="Turntail">
+      <canvas id="backdrop" aria-hidden="true"></canvas>
+      <canvas
+        id="play"
+        aria-label="Turntail, a three-dimensional platform puzzle"
+        aria-describedby="guide"
+      ></canvas>
+      <canvas id="hud" aria-hidden="true"></canvas>
+      <nav id="controls" aria-label="Game controls"></nav>
+      <p class="sr" id="guide">
+        Move left or right with the arrow keys. Jump with Space. Press Q or E to turn the diorama, H for a
+        hint, and Escape to pause. Collect three stars and jump to the shrine.
+      </p>
+      <p class="sr" id="status" role="status"></p>
+    </main>
+    <dialog id="menu" aria-labelledby="heading">
+      <div id="card"></div>
+    </dialog>
+    <section hidden id="error">
+      <h1>Turntail</h1>
+      <p id="reason"></p>
+      <button onclick="location.reload()">Try again</button>
+    </section>
+    <noscript>Turntail needs JavaScript and WebGL 2. Please enable them to play.</noscript>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
